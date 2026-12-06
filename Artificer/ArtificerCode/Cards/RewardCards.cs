@@ -74,6 +74,7 @@ public sealed class WrenchToss : ArtificerCard
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(5, ValueProp.Move)];
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
+        if (play.Target == null) return;
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard(this, play).Targeting(play.Target).WithHitCount(2).WithHitFx("vfx/vfx_attack_slash").Execute(context);
     }
     protected override void OnUpgrade()
@@ -104,6 +105,7 @@ public sealed class HeavyOrdnance : ArtificerCard
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(10, ValueProp.Move)];
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
+        if (play.Target == null) return;
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue + 4 * Owner.Creature.GetPowerAmount<TurretPower>()).FromCard(this, play).Targeting(play.Target).WithHitFx("vfx/vfx_attack_slash").Execute(context);
     }
     protected override void OnUpgrade()
@@ -183,6 +185,7 @@ public sealed class SiegeProtocol : ArtificerCard
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(14, ValueProp.Move)];
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
+        if (play.Target == null) return;
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue + 6 * Owner.Creature.GetPowerAmount<TurretPower>()).FromCard(this, play).Targeting(play.Target).WithHitFx("vfx/vfx_attack_slash").Execute(context);
     }
     protected override void OnUpgrade()
