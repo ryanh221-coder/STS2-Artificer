@@ -28,5 +28,9 @@
   "ARTIFICER-RESEARCH_STATION_POWER.smartDescription": "Stacks: {Amount}. Each Research Station draws 1 card at the start of your turn.",
   "ARTIFICER-AMPLIFIER_POWER.title": "Amplifier",
   "ARTIFICER-AMPLIFIER_POWER.description": "Each Amplifier activates one other Machine at the start of your turn, in fixed Machine priority. Amplifiers cannot activate each other.",
-  "ARTIFICER-AMPLIFIER_POWER.smartDescription": "Stacks: {Amount}. Each Amplifier activates one other Machine at the start of your turn, in fixed Machine priority. Amplifiers cannot activate each other."
+  "ARTIFICER-AMPLIFIER_POWER.smartDescription": "Stacks: {Amount}. Each Amplifier activates one other Machine at the start of your turn, in fixed Machine priority. Amplifiers cannot activate each other.",
+  "ARTIFICER-WORKSHOP_CAPACITY_POWER.title": "Workshop Slots",
+  "ARTIFICER-WORKSHOP_CAPACITY_POWER.description": "This icon displays your free Machine slots. Your normal capacity is 3. Expand the workshop or dismantle a Machine to free space.",
+  "ARTIFICER-WORKSHOP_CAPACITY_POWER.smartDescription": "This icon displays your free Machine slots. Your normal capacity is 3. Expand the workshop or dismantle a Machine to free space.",
+  "ARTIFICER-WORKSHOP_CAPACITY_POWER.status": "{Used} / {Capacity} Machines built. {Free} free slots."
 }
