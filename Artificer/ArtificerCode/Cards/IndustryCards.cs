@@ -104,6 +104,7 @@ public sealed class CalibratedOutput : ArtificerCard
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(6, ValueProp.Move)];
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
+        if (play.Target == null) return;
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue + 3 * MachineRules.Count(Owner)).FromCard(this, play).Targeting(play.Target).WithHitFx("vfx/vfx_attack_slash").Execute(context);
     }
     protected override void OnUpgrade() { DynamicVars.Damage.UpgradeValueBy(3); }
