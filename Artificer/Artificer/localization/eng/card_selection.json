@@ -1,4 +1,5 @@
 {
   "ARTIFICER-CHOOSE_ACTIVATE": "Choose a deployed Machine to activate once (no construction cost).",
-  "ARTIFICER-CHOOSE_RECYCLE": "Choose a deployed Machine to dismantle (one unit of the selected type)."
+  "ARTIFICER-CHOOSE_RECYCLE": "Choose a deployed Machine to dismantle (one unit of the selected type).",
+  "ARTIFICER-CHOOSE_REPLACE": "Choose a Machine to replace. The new Machine activates immediately; no Components are refunded for the old one."
 }
