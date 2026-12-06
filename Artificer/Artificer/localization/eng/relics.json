@@ -1,6 +1,6 @@
 {
   "ARTIFICER-PORTABLE_WORKSHOP.title": "Portable Workshop",
-  "ARTIFICER-PORTABLE_WORKSHOP.description": "At the start of your first turn each combat, gain 3 Components. Your workshop can hold 3 Machines total. Industrial Expansion increases this limit; dismantling a Machine frees a slot.",
+  "ARTIFICER-PORTABLE_WORKSHOP.description": "At the start of your first turn each combat, gain 3 Components. Base workshop capacity: 3 Machines. New Machines activate immediately. At capacity, matching deployments Refit for 1 Component; other deployments replace a Machine at normal cost.",
   "ARTIFICER-PORTABLE_WORKSHOP.flavor": "A little ingenuity goes a long way.",
   "ARTIFICER-SALVAGE_SATCHEL.title": "Salvage Satchel",
   "ARTIFICER-SALVAGE_SATCHEL.description": "At the start of your first turn each combat, gain 2 Components.",
