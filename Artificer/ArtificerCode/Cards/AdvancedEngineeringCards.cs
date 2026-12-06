@@ -116,6 +116,7 @@ public sealed class MaterialRecovery : ArtificerCard
 public sealed class CrossCircuit : ArtificerCard
 {
     public CrossCircuit() : base(1, CardType.Skill, CardRarity.Rare, TargetType.Self) {}
+    protected override bool IsPlayable => MachineRules.Count(Owner) > 0 && Owner.Creature.GetPowerAmount<ComponentsPower>() >= DynamicVars["PartsCost"].BaseValue;
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("PartsCost", 3)];
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
@@ -133,6 +134,7 @@ public sealed class CrossCircuit : ArtificerCard
 public sealed class FactoryReset : ArtificerCard
 {
     public FactoryReset() : base(1, CardType.Skill, CardRarity.Rare, TargetType.Self) {}
+    protected override bool IsPlayable => MachineRules.Count(Owner) > 0;
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("Components", 5)];
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
