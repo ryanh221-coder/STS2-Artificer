@@ -53,6 +53,7 @@ public sealed class DeployCapacitor : ArtificerCard
 public sealed class EmergencyPower : ArtificerCard
 {
     public EmergencyPower() : base(1, CardType.Skill, CardRarity.Common, TargetType.Self) {}
+    protected override bool IsPlayable => MachineRules.Count(Owner) > 0;
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
         await MachineRules.Activate(context, Owner, false);
@@ -63,6 +64,7 @@ public sealed class EmergencyPower : ArtificerCard
 public sealed class ChainReaction : ArtificerCard
 {
     public ChainReaction() : base(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self) {}
+    protected override bool IsPlayable => MachineRules.Count(Owner) > 0;
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
         await MachineRules.Activate(context, Owner, true);
@@ -73,6 +75,7 @@ public sealed class ChainReaction : ArtificerCard
 public sealed class Recycle : ArtificerCard
 {
     public Recycle() : base(0, CardType.Skill, CardRarity.Common, TargetType.Self) {}
+    protected override bool IsPlayable => MachineRules.Count(Owner) > 0;
     protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("Components", 4)];
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
@@ -96,6 +99,7 @@ public sealed class IndustrialExpansion : ArtificerCard
 public sealed class FullyOperational : ArtificerCard
 {
     public FullyOperational() : base(3, CardType.Skill, CardRarity.Rare, TargetType.Self) {}
+    protected override bool IsPlayable => MachineRules.Count(Owner) > 0;
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
@@ -143,6 +147,7 @@ public sealed class ScrapEconomy : ArtificerCard
 public sealed class PowerSurge : ArtificerCard
 {
     public PowerSurge() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self) {}
+    protected override bool IsPlayable => Owner.Creature.GetPowerAmount<CapacitorPower>() > 0;
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
         if (Owner.Creature.GetPowerAmount<CapacitorPower>() > 0) await PlayerCmd.GainEnergy(2, Owner);
