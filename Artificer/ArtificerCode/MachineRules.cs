@@ -8,12 +8,7 @@ namespace Artificer.ArtificerCode;
 
 public static class MachineRules
 {
-    public static int Count(Player player)
-    {
-        var c = player.Creature;
-        return (int)(c.GetPowerAmount<TurretPower>() + c.GetPowerAmount<ShieldGeneratorPower>() +
-            c.GetPowerAmount<FabricatorPower>() + c.GetPowerAmount<CapacitorPower>());
-    }
+    public static int Count(Player player) => Active(player).Sum(m => (int)m.Amount);
 
     public static int Capacity(Player player) => 3 + (int)player.Creature.GetPowerAmount<ExpandedCapacityPower>();
 
@@ -21,7 +16,8 @@ public static class MachineRules
     {
         var c = player.Creature;
         WorkshopMachinePower?[] machines = [c.GetPower<TurretPower>(), c.GetPower<ShieldGeneratorPower>(),
-            c.GetPower<FabricatorPower>(), c.GetPower<CapacitorPower>()];
+            c.GetPower<FabricatorPower>(), c.GetPower<CapacitorPower>(), c.GetPower<RecyclerPower>(),
+            c.GetPower<TeslaCoilPower>(), c.GetPower<ResearchStationPower>(), c.GetPower<AmplifierPower>()];
         foreach (var m in machines)
             if (m != null && m.Amount > 0) yield return m;
     }
