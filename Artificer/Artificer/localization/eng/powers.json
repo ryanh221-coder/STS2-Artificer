@@ -16,5 +16,17 @@
   "ARTIFICER-CAPACITOR_POWER.smartDescription": "You have {Amount} Capacitors. Each grants 1 Energy at the start of your turn.",
   "ARTIFICER-EXPANDED_CAPACITY_POWER.title": "Expanded Capacity",
   "ARTIFICER-EXPANDED_CAPACITY_POWER.description": "Each stack increases your Machine limit by 1 this combat.",
-  "ARTIFICER-EXPANDED_CAPACITY_POWER.smartDescription": "You have {Amount} extra Machine slots."
+  "ARTIFICER-EXPANDED_CAPACITY_POWER.smartDescription": "You have {Amount} extra Machine slots.",
+  "ARTIFICER-RECYCLER_POWER.title": "Recycler",
+  "ARTIFICER-RECYCLER_POWER.description": "Each Recycler generates 2 Components at the start of your turn.",
+  "ARTIFICER-RECYCLER_POWER.smartDescription": "Stacks: {Amount}. Each Recycler generates 2 Components at the start of your turn.",
+  "ARTIFICER-TESLA_COIL_POWER.title": "Tesla Coil",
+  "ARTIFICER-TESLA_COIL_POWER.description": "Each Tesla Coil deals 2 damage to ALL enemies at the start of your turn.",
+  "ARTIFICER-TESLA_COIL_POWER.smartDescription": "Stacks: {Amount}. Each Tesla Coil deals 2 damage to ALL enemies at the start of your turn.",
+  "ARTIFICER-RESEARCH_STATION_POWER.title": "Research Station",
+  "ARTIFICER-RESEARCH_STATION_POWER.description": "Each Research Station draws 1 card at the start of your turn.",
+  "ARTIFICER-RESEARCH_STATION_POWER.smartDescription": "Stacks: {Amount}. Each Research Station draws 1 card at the start of your turn.",
+  "ARTIFICER-AMPLIFIER_POWER.title": "Amplifier",
+  "ARTIFICER-AMPLIFIER_POWER.description": "Each Amplifier activates one other Machine at the start of your turn, in fixed Machine priority. Amplifiers cannot activate each other.",
+  "ARTIFICER-AMPLIFIER_POWER.smartDescription": "Stacks: {Amount}. Each Amplifier activates one other Machine at the start of your turn, in fixed Machine priority. Amplifiers cannot activate each other."
 }
