@@ -11,7 +11,7 @@ namespace Artificer.ArtificerCode.Powers;
 public sealed class WorkshopCapacityPower : ArtificerPower
 {
     public override PowerType Type => PowerType.Buff;
-    public override PowerStackType StackType => PowerStackType.Single;
+    public override PowerStackType StackType => PowerStackType.Counter;
     public override string CustomPackedIconPath => "expanded_capacity_power.png".PowerImagePath();
     public override string CustomBigIconPath => "expanded_capacity_power.png".BigPowerImagePath();
     public override int DisplayAmount => IsMutable && Owner?.Player is Player p ? MachineRules.FreeSlots(p) : 3;
