@@ -262,9 +262,8 @@ public sealed class ConversionKit : ArtificerCard
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
         if (!await MachineRules.RecycleChosen(context, Owner, this, m => m is not TurretPower)) return;
-        await PowerCmd.Apply<TurretPower>(context, Owner.Creature, 1, Owner.Creature, this);
-        MachineRules.RefreshCapacity(Owner);
         await PowerCmd.Apply<ComponentsPower>(context, Owner.Creature, DynamicVars["Components"].BaseValue, Owner.Creature, this);
+        await MachineRules.BuildAndActivate<TurretPower>(context, Owner, this);
     }
     protected override void OnUpgrade() { DynamicVars["Components"].UpgradeValueBy(2); }
 }
@@ -332,8 +331,7 @@ public sealed class MobileFoundry : ArtificerCard
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
         if (MachineRules.FreeSlots(Owner) <= 0) return;
-        await PowerCmd.Apply<RecyclerPower>(context, Owner.Creature, 1, Owner.Creature, this);
-        MachineRules.RefreshCapacity(Owner);
+        if (!await MachineRules.BuildAndActivate<RecyclerPower>(context, Owner, this)) return;
         await PowerCmd.Apply<ComponentsPower>(context, Owner.Creature, DynamicVars["Components"].BaseValue, Owner.Creature, this);
     }
     protected override void OnUpgrade() { EnergyCost.UpgradeBy(-1); }
