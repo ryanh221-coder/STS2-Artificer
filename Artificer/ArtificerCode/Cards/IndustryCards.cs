@@ -11,11 +11,13 @@ namespace Artificer.ArtificerCode.Cards;
 public sealed class DeployShield : ArtificerCard
 {
     public DeployShield() : base(1, CardType.Skill, CardRarity.Common, TargetType.Self) {}
+    protected override bool IsPlayable => MachineRules.CanBuild(Owner, DynamicVars["PartsCost"].BaseValue);
     protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("PartsCost", 3)];
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
         if (!await MachineRules.Spend(context, Owner, DynamicVars["PartsCost"].BaseValue, this)) return;
         await PowerCmd.Apply<ShieldGeneratorPower>(context, Owner.Creature, 1, Owner.Creature, this);
+        MachineRules.RefreshCapacity(Owner);
     }
     protected override void OnUpgrade() { DynamicVars["PartsCost"].UpgradeValueBy(-1); }
 }
@@ -23,11 +25,13 @@ public sealed class DeployShield : ArtificerCard
 public sealed class DeployFabricator : ArtificerCard
 {
     public DeployFabricator() : base(1, CardType.Skill, CardRarity.Common, TargetType.Self) {}
+    protected override bool IsPlayable => MachineRules.CanBuild(Owner, DynamicVars["PartsCost"].BaseValue);
     protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("PartsCost", 3)];
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
         if (!await MachineRules.Spend(context, Owner, DynamicVars["PartsCost"].BaseValue, this)) return;
         await PowerCmd.Apply<FabricatorPower>(context, Owner.Creature, 1, Owner.Creature, this);
+        MachineRules.RefreshCapacity(Owner);
     }
     protected override void OnUpgrade() { DynamicVars["PartsCost"].UpgradeValueBy(-1); }
 }
@@ -35,11 +39,13 @@ public sealed class DeployFabricator : ArtificerCard
 public sealed class DeployCapacitor : ArtificerCard
 {
     public DeployCapacitor() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self) {}
+    protected override bool IsPlayable => MachineRules.CanBuild(Owner, DynamicVars["PartsCost"].BaseValue);
     protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("PartsCost", 5)];
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
         if (!await MachineRules.Spend(context, Owner, DynamicVars["PartsCost"].BaseValue, this)) return;
         await PowerCmd.Apply<CapacitorPower>(context, Owner.Creature, 1, Owner.Creature, this);
+        MachineRules.RefreshCapacity(Owner);
     }
     protected override void OnUpgrade() { DynamicVars["PartsCost"].UpgradeValueBy(-1); }
 }
@@ -82,6 +88,7 @@ public sealed class IndustrialExpansion : ArtificerCard
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
         await PowerCmd.Apply<ExpandedCapacityPower>(context, Owner.Creature, 1, Owner.Creature, this);
+        MachineRules.RefreshCapacity(Owner);
     }
     protected override void OnUpgrade() { EnergyCost.UpgradeBy(-1); }
 }
