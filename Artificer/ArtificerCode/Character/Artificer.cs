@@ -23,14 +23,14 @@ public class Artificer : PlaceholderCharacterModel
     public override int StartingHp => 72;
     
     public override IEnumerable<CardModel> StartingDeck => [
-        ModelDb.Card<StrikeIronclad>(),
-        ModelDb.Card<StrikeIronclad>(),
-        ModelDb.Card<StrikeIronclad>(),
-        ModelDb.Card<StrikeIronclad>(),
-        ModelDb.Card<DefendIronclad>(),
-        ModelDb.Card<DefendIronclad>(),
-        ModelDb.Card<DefendIronclad>(),
-        ModelDb.Card<DefendIronclad>(),
+        ModelDb.Card<WorkshopStrike>(),
+        ModelDb.Card<WorkshopStrike>(),
+        ModelDb.Card<WorkshopStrike>(),
+        ModelDb.Card<WorkshopStrike>(),
+        ModelDb.Card<WorkshopDefend>(),
+        ModelDb.Card<WorkshopDefend>(),
+        ModelDb.Card<WorkshopDefend>(),
+        ModelDb.Card<WorkshopDefend>(),
         ModelDb.Card<Salvage>(),
         ModelDb.Card<DeployTurret>()
     ];
