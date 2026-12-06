@@ -22,6 +22,20 @@ public static class MachineRules
             if (m != null && m.Amount > 0) yield return m;
     }
 
+    public static int FreeSlots(Player player) => Math.Max(0, Capacity(player) - Count(player));
+
+    public static void RefreshCapacity(Player player) =>
+        player.Creature.GetPower<WorkshopCapacityPower>()?.Refresh();
+
+    public static async Task<bool> SpendParts(PlayerChoiceContext context, Player player, decimal cost, CardModel card)
+    {
+        if (cost <= 0) return true;
+        var parts = player.Creature.GetPower<ComponentsPower>();
+        if (parts == null || parts.Amount < cost) return false;
+        await PowerCmd.ModifyAmount(context, parts, -cost, player.Creature, card);
+        return true;
+    }
+
     public static bool CanBuild(Player player, decimal cost) =>
         Count(player) < Capacity(player) && player.Creature.GetPowerAmount<ComponentsPower>() >= cost;
 
@@ -53,6 +67,7 @@ public static class MachineRules
         var first = Active(player).FirstOrDefault();
         if (first == null) return false;
         await PowerCmd.ModifyAmount(context, first, -1, player.Creature, card);
+        RefreshCapacity(player);
         return true;
     }
 }
