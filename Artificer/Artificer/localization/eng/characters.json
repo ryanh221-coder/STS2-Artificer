@@ -1,0 +1,16 @@
+﻿{
+  "ARTIFICER-ARTIFICER.title": "The Artificer",
+  "ARTIFICER-ARTIFICER.titleObject": "the Artificer",
+  "ARTIFICER-ARTIFICER.description": "A wandering inventor who constructs powerful machines from salvaged components.",
+  "ARTIFICER-ARTIFICER.pronounObject": "him",
+  "ARTIFICER-ARTIFICER.possessiveAdjective": "his",
+  "ARTIFICER-ARTIFICER.pronounPossessive": "his",
+  "ARTIFICER-ARTIFICER.pronounSubject": "he",
+  "ARTIFICER-ARTIFICER.goldMonologue": "More materials for the workshop.",
+  "ARTIFICER-ARTIFICER.eventDeathPrevention": "Emergency systems activated!",
+  "ARTIFICER-ARTIFICER.aromaPrinciple": "Ingenuity",
+  "ARTIFICER-ARTIFICER.cardsModifierTitle": "Industrial Innovation",
+  "ARTIFICER-ARTIFICER.cardsModifierDescription": "The Artificer's cards are added to the card pool.",
+  "ARTIFICER-ARTIFICER.banter.alive.endTurnPing": "Systems ready!",
+  "ARTIFICER-ARTIFICER.banter.dead.endTurnPing": "Critical system failure."
+}
