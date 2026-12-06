@@ -28,6 +28,14 @@ public sealed class WorkshopCapacityPower : ArtificerPower
                 status.Add("Used", MachineRules.Count(p));
                 status.Add("Capacity", MachineRules.Capacity(p));
                 status.Add("Free", MachineRules.FreeSlots(p));
+                status.Add("Turrets", (int)p.Creature.GetPowerAmount<TurretPower>());
+                status.Add("Shields", (int)p.Creature.GetPowerAmount<ShieldGeneratorPower>());
+                status.Add("Fabricators", (int)p.Creature.GetPowerAmount<FabricatorPower>());
+                status.Add("Capacitors", (int)p.Creature.GetPowerAmount<CapacitorPower>());
+                status.Add("Recyclers", (int)p.Creature.GetPowerAmount<RecyclerPower>());
+                status.Add("Coils", (int)p.Creature.GetPowerAmount<TeslaCoilPower>());
+                status.Add("Stations", (int)p.Creature.GetPowerAmount<ResearchStationPower>());
+                status.Add("Amplifiers", (int)p.Creature.GetPowerAmount<AmplifierPower>());
                 yield return new HoverTip(status);
             }
         }
