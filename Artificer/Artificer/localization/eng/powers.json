@@ -1,3 +1,8 @@
 {
-  
+  "ARTIFICER-COMPONENTS_POWER.title": "Components",
+  "ARTIFICER-COMPONENTS_POWER.description": "Resources used to construct Machines. Lost at the end of combat.",
+  "ARTIFICER-COMPONENTS_POWER.smartDescription": "You have {Amount} Components.",
+  "ARTIFICER-TURRET_POWER.title": "Turret",
+  "ARTIFICER-TURRET_POWER.description": "Each Turret deals 3 damage at the start of your turn.",
+  "ARTIFICER-TURRET_POWER.smartDescription": "You have {Amount} Turrets. Each deals 3 damage at the start of your turn."
 }
