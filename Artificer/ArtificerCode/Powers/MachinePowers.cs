@@ -29,7 +29,7 @@ public sealed class ShieldGeneratorPower : WorkshopMachinePower
     public override async Task ActivateOne(PlayerChoiceContext context, Player player)
     {
         Flash();
-        await CreatureCmd.GainBlock(Owner, 3, ValueProp.Unpowered, null);
+        await CreatureCmd.GainBlock(Owner, 5, ValueProp.Unpowered, null);
     }
 }
 
@@ -38,7 +38,7 @@ public sealed class FabricatorPower : WorkshopMachinePower
     public override async Task ActivateOne(PlayerChoiceContext context, Player player)
     {
         Flash();
-        await PowerCmd.Apply<ComponentsPower>(context, Owner, 1, Owner, null);
+        await PowerCmd.Apply<ComponentsPower>(context, Owner, 2, Owner, null);
     }
 }
 
