@@ -26,7 +26,7 @@ public sealed class TurretPower : ArtificerPower
             // Deterministic first-target behavior for the initial integration test.
             var target = Owner.CombatState?.HittableEnemies.FirstOrDefault();
             if (target == null) break;
-            await CreatureCmd.Damage(context, target, 3, ValueProp.Unpowered, Owner, null);
+            await CreatureCmd.Damage(context, target, 3, ValueProp.Unpowered, null, Owner);
         }
     }
 }
