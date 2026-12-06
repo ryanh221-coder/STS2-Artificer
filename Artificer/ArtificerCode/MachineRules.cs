@@ -36,17 +36,17 @@ public static class MachineRules
         return true;
     }
 
-    public const int RefitCost = 1;
+    public const int RefitCost = DeploymentPolicy.RefitCost;
+
+    private static DeploymentDecision DeploymentPlan<T>(Player player, decimal buildCost) where T : WorkshopMachinePower =>
+        DeploymentPolicy.Decide(Count(player), Capacity(player), player.Creature.GetPowerAmount<T>() > 0,
+            player.Creature.GetPowerAmount<ComponentsPower>(), buildCost);
 
     // At capacity, an existing type is refitted; an absent type replaces a chosen Machine.
     // With a free slot, deployment always builds an additional unit.
     public static bool CanDeploy<T>(Player player, decimal buildCost) where T : WorkshopMachinePower
     {
-        var full = FreeSlots(player) == 0;
-        var existing = player.Creature.GetPowerAmount<T>() > 0;
-        var cost = full && existing ? RefitCost : buildCost;
-        return player.Creature.GetPowerAmount<ComponentsPower>() >= cost &&
-            (!full || Count(player) > 0);
+        return DeploymentPlan<T>(player, buildCost).CanPlay;
     }
 
     public static async Task<bool> BuildAndActivate<T>(PlayerChoiceContext context, Player player, CardModel card)
@@ -64,14 +64,16 @@ public static class MachineRules
     public static async Task Deploy<T>(PlayerChoiceContext context, Player player, decimal buildCost, CardModel card)
         where T : WorkshopMachinePower
     {
-        if (!CanDeploy<T>(player, buildCost) || player.Creature.CombatState?.HittableEnemies.Any() != true) return;
+        var plan = DeploymentPlan<T>(player, buildCost);
+        if (!plan.CanPlay || player.Creature.CombatState?.HittableEnemies.Any() != true) return;
 
-        if (FreeSlots(player) == 0)
+        if (plan.Mode != DeploymentMode.Build)
         {
             var existing = player.Creature.GetPower<T>();
-            if (existing != null && existing.Amount > 0)
+            if (plan.Mode == DeploymentMode.Refit)
             {
-                if (!await SpendParts(context, player, RefitCost, card)) return;
+                if (existing == null || existing.Amount <= 0) return;
+                if (!await SpendParts(context, player, plan.Cost, card)) return;
                 if (player.Creature.CombatState?.HittableEnemies.Any() == true)
                     await existing.ActivateOne(context, player);
                 return;
@@ -80,11 +82,14 @@ public static class MachineRules
             // Replacement gives no salvage payout. Select before charging any Components.
             var old = await MachineSelection.Choose(context, player, "ARTIFICER-CHOOSE_REPLACE");
             if (old == null || player.Creature.CombatState?.HittableEnemies.Any() != true) return;
-            if (!await SpendParts(context, player, buildCost, card)) return;
+            var currentPlan = DeploymentPlan<T>(player, buildCost);
+            if (!currentPlan.CanPlay || currentPlan.Mode != DeploymentMode.Replace ||
+                !Active(player).Any(m => ReferenceEquals(m, old))) return;
+            if (!await SpendParts(context, player, currentPlan.Cost, card)) return;
             await PowerCmd.ModifyAmount(context, old, -1, player.Creature, card);
             RefreshCapacity(player);
         }
-        else if (!await SpendParts(context, player, buildCost, card)) return;
+        else if (!await SpendParts(context, player, plan.Cost, card)) return;
 
         await BuildAndActivate<T>(context, player, card);
     }
