@@ -138,5 +138,9 @@
   "ARTIFICER-REDUNDANT_SYSTEMS.title": "Redundant Systems",
   "ARTIFICER-REDUNDANT_SYSTEMS.description": "Increase Machine capacity by 1 this combat. Gain {Block:diff()} Block and {Components:diff()} Components.",
   "ARTIFICER-COMPLETE_OVERHAUL.title": "Complete Overhaul",
-  "ARTIFICER-COMPLETE_OVERHAUL.description": "Dismantle all Machines. Gain {Components:diff()} Components and draw {Cards:diff()} card for each Machine dismantled. Exhaust."
+  "ARTIFICER-COMPLETE_OVERHAUL.description": "Dismantle all Machines. Gain {Components:diff()} Components and draw {Cards:diff()} card for each Machine dismantled. Exhaust.",
+  "ARTIFICER-WORKSHOP_STRIKE.title": "Strike",
+  "ARTIFICER-WORKSHOP_STRIKE.description": "Deal {Damage:diff()} damage.",
+  "ARTIFICER-WORKSHOP_DEFEND.title": "Defend",
+  "ARTIFICER-WORKSHOP_DEFEND.description": "Gain {Block:diff()} Block."
 }
