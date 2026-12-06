@@ -28,6 +28,7 @@ public sealed class Salvage : ArtificerCard
 public sealed class DeployTurret : ArtificerCard
 {
     public DeployTurret() : base(1, CardType.Skill, CardRarity.Basic, TargetType.Self) {}
+    protected override bool IsPlayable => MachineRules.CanBuild(Owner, DynamicVars["PartsCost"].BaseValue);
     protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("PartsCost", 3)];
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
@@ -38,6 +39,7 @@ public sealed class DeployTurret : ArtificerCard
             return;
         await PowerCmd.ModifyAmount(context, parts, -cost, creature, this);
         await PowerCmd.Apply<TurretPower>(context, creature, 1, creature, this);
+        MachineRules.RefreshCapacity(Owner);
     }
     protected override void OnUpgrade() => DynamicVars["PartsCost"].UpgradeValueBy(-1);
 }
