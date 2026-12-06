@@ -1,4 +1,6 @@
 ﻿using BaseLib.Abstracts;
+using Artificer.ArtificerCode.Cards;
+using Artificer.ArtificerCode.Relics;
 using BaseLib.Utils.NodeFactories;
 using Artificer.ArtificerCode.Extensions;
 using Godot;
@@ -13,28 +15,28 @@ public class Artificer : PlaceholderCharacterModel
 {
     public const string CharacterId = "Artificer";
     
-    public static readonly Color Color = new("ffffff");
+    public static readonly Color Color = new("ce914b");
 
     public override Color NameColor => Color;
     public override CharacterGender Gender => CharacterGender.Neutral;
-    public override int StartingHp => 70;
+    public override int StartingHp => 72;
     
     public override IEnumerable<CardModel> StartingDeck => [
         ModelDb.Card<StrikeIronclad>(),
         ModelDb.Card<StrikeIronclad>(),
         ModelDb.Card<StrikeIronclad>(),
         ModelDb.Card<StrikeIronclad>(),
-        ModelDb.Card<StrikeIronclad>(),
         ModelDb.Card<DefendIronclad>(),
         ModelDb.Card<DefendIronclad>(),
         ModelDb.Card<DefendIronclad>(),
         ModelDb.Card<DefendIronclad>(),
-        ModelDb.Card<DefendIronclad>()
+        ModelDb.Card<Salvage>(),
+        ModelDb.Card<DeployTurret>()
     ];
 
     public override IReadOnlyList<RelicModel> StartingRelics =>
     [
-        ModelDb.Relic<BurningBlood>()
+        ModelDb.Relic<PortableWorkshop>()
     ];
     
     public override CardPoolModel CardPool => ModelDb.CardPool<ArtificerCardPool>();
