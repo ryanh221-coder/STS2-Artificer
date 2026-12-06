@@ -75,6 +75,22 @@ public static class MachineRules
         }
     }
 
+    public static async Task ActivateChosen(PlayerChoiceContext context, Player player)
+    {
+        var machine = await MachineSelection.Choose(context, player, "ARTIFICER-CHOOSE_ACTIVATE");
+        if (machine != null && player.Creature.CombatState?.HittableEnemies.Any() == true)
+            await machine.ActivateOne(context, player);
+    }
+
+    public static async Task<bool> RecycleChosen(PlayerChoiceContext context, Player player, CardModel card, Func<WorkshopMachinePower, bool>? predicate = null)
+    {
+        var machine = await MachineSelection.Choose(context, player, "ARTIFICER-CHOOSE_RECYCLE", predicate);
+        if (machine == null) return false;
+        await PowerCmd.ModifyAmount(context, machine, -1, player.Creature, card);
+        RefreshCapacity(player);
+        return true;
+    }
+
     public static async Task<bool> Recycle(PlayerChoiceContext context, Player player, CardModel card, Func<WorkshopMachinePower, bool>? predicate = null)
     {
         var first = Active(player).FirstOrDefault(m => predicate == null || predicate(m));
