@@ -88,7 +88,8 @@ public sealed class IndustrialExpansion : ArtificerCard
 
 public sealed class FullyOperational : ArtificerCard
 {
-    public FullyOperational() : base(3, CardType.Skill, CardRarity.Rare, TargetType.Self) { WithKeywords(CardKeyword.Exhaust); }
+    public FullyOperational() : base(3, CardType.Skill, CardRarity.Rare, TargetType.Self) {}
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
         await MachineRules.Activate(context, Owner, true);
