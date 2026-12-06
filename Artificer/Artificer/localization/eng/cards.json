@@ -1,3 +1,8 @@
 {
-  
+  "ARTIFICER-SALVAGE.title": "Salvage",
+  "ARTIFICER-SALVAGE.description": "Deal {Damage:diff()} damage. Gain {Components:diff()} Components.",
+  "ARTIFICER-DEPLOY_TURRET.title": "Deploy Turret",
+  "ARTIFICER-DEPLOY_TURRET.description": "Spend {PartsCost:diff()} Components to build a Turret (max 3). At the start of each turn, each Turret deals 3 damage to an enemy. Does nothing if you cannot build.",
+  "ARTIFICER-SPARE_PARTS.title": "Spare Parts",
+  "ARTIFICER-SPARE_PARTS.description": "Gain {Components:diff()} Components."
 }
