@@ -32,5 +32,5 @@
   "ARTIFICER-WORKSHOP_CAPACITY_POWER.title": "Workshop Slots",
   "ARTIFICER-WORKSHOP_CAPACITY_POWER.description": "This icon displays your free Machine slots. Your normal capacity is 3. Expand the workshop or dismantle a Machine to free space.",
   "ARTIFICER-WORKSHOP_CAPACITY_POWER.smartDescription": "This icon displays your free Machine slots. Your normal capacity is 3. Expand the workshop or dismantle a Machine to free space.",
-  "ARTIFICER-WORKSHOP_CAPACITY_POWER.status": "{Used} / {Capacity} Machines built. {Free} free slots."
+  "ARTIFICER-WORKSHOP_CAPACITY_POWER.status": "[gold]Workshop: {Used} / {Capacity} Machines[/gold]\n{Free} free slots\nTurrets: {Turrets} | Shield Generators: {Shields}\nFabricators: {Fabricators} | Capacitors: {Capacitors}\nRecyclers: {Recyclers} | Tesla Coils: {Coils}\nResearch Stations: {Stations} | Amplifiers: {Amplifiers}"
 }
