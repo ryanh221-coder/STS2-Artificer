@@ -36,6 +36,59 @@ public static class MachineRules
         return true;
     }
 
+    public const int RefitCost = 1;
+
+    // At capacity, an existing type is refitted; an absent type replaces a chosen Machine.
+    // With a free slot, deployment always builds an additional unit.
+    public static bool CanDeploy<T>(Player player, decimal buildCost) where T : WorkshopMachinePower
+    {
+        var full = FreeSlots(player) == 0;
+        var existing = player.Creature.GetPowerAmount<T>() > 0;
+        var cost = full && existing ? RefitCost : buildCost;
+        return player.Creature.GetPowerAmount<ComponentsPower>() >= cost &&
+            (!full || Count(player) > 0);
+    }
+
+    public static async Task<bool> BuildAndActivate<T>(PlayerChoiceContext context, Player player, CardModel card)
+        where T : WorkshopMachinePower
+    {
+        if (FreeSlots(player) == 0 || player.Creature.CombatState?.HittableEnemies.Any() != true) return false;
+        await PowerCmd.Apply<T>(context, player.Creature, 1, player.Creature, card);
+        RefreshCapacity(player);
+        var machine = player.Creature.GetPower<T>();
+        if (machine != null && player.Creature.CombatState?.HittableEnemies.Any() == true)
+            await machine.ActivateOne(context, player);
+        return true;
+    }
+
+    public static async Task Deploy<T>(PlayerChoiceContext context, Player player, decimal buildCost, CardModel card)
+        where T : WorkshopMachinePower
+    {
+        if (!CanDeploy<T>(player, buildCost) || player.Creature.CombatState?.HittableEnemies.Any() != true) return;
+
+        if (FreeSlots(player) == 0)
+        {
+            var existing = player.Creature.GetPower<T>();
+            if (existing != null && existing.Amount > 0)
+            {
+                if (!await SpendParts(context, player, RefitCost, card)) return;
+                if (player.Creature.CombatState?.HittableEnemies.Any() == true)
+                    await existing.ActivateOne(context, player);
+                return;
+            }
+
+            // Replacement gives no salvage payout. Select before charging any Components.
+            var old = await MachineSelection.Choose(context, player, "ARTIFICER-CHOOSE_REPLACE");
+            if (old == null || player.Creature.CombatState?.HittableEnemies.Any() != true) return;
+            if (!await SpendParts(context, player, buildCost, card)) return;
+            await PowerCmd.ModifyAmount(context, old, -1, player.Creature, card);
+            RefreshCapacity(player);
+        }
+        else if (!await SpendParts(context, player, buildCost, card)) return;
+
+        await BuildAndActivate<T>(context, player, card);
+    }
+
     public static bool CanBuild(Player player, decimal cost) =>
         Count(player) < Capacity(player) && player.Creature.GetPowerAmount<ComponentsPower>() >= cost;
 
