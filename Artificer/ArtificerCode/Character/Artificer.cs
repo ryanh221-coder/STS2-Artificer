@@ -8,6 +8,7 @@ using MegaCrit.Sts2.Core.Entities.Characters;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Models.Relics;
+using MegaCrit.Sts2.Core.Nodes.Combat;
 
 namespace Artificer.ArtificerCode.Character;
 
@@ -47,6 +48,17 @@ public class Artificer : PlaceholderCharacterModel
         override all the other methods that define those assets. 
         These are just some of the simplest assets, given some placeholders to differentiate your character with. 
         You don't have to, but you're suggested to rename these images. */
+    // A texture-backed combat visual is supported by BaseLib; keep the original
+    // animated placeholder if the separately distributed texture is absent.
+    public override NCreatureVisuals? CreateCustomVisuals()
+    {
+        var path = "character/artificer_combat.png".ImagePath();
+        if (!ResourceLoader.Exists(path)) return base.CreateCustomVisuals();
+        var texture = GD.Load<Texture2D>(path);
+        if (texture == null) return base.CreateCustomVisuals();
+        return NodeFactory<NCreatureVisuals>.CreateFromResource(texture);
+    }
+
     public override Control CustomIcon
     {
         get
