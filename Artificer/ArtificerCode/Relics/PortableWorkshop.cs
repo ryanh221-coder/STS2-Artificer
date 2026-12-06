@@ -21,5 +21,7 @@ public sealed class PortableWorkshop : ArtificerRelic
         granted = true;
         Flash();
         await PowerCmd.Apply<ComponentsPower>(context, Owner.Creature, 3, Owner.Creature, null);
+        await PowerCmd.Apply<WorkshopCapacityPower>(context, Owner.Creature, 1, Owner.Creature, null);
+        MachineRules.RefreshCapacity(Owner);
     }
 }
