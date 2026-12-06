@@ -11,11 +11,13 @@ namespace Artificer.ArtificerCode.Cards;
 public sealed class DeployRecycler : ArtificerCard
 {
     public DeployRecycler() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self) {}
+    protected override bool IsPlayable => MachineRules.CanBuild(Owner, DynamicVars["PartsCost"].BaseValue);
     protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("PartsCost", 4)];
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
         if (!await MachineRules.Spend(context, Owner, DynamicVars["PartsCost"].BaseValue, this)) return;
         await PowerCmd.Apply<RecyclerPower>(context, Owner.Creature, 1, Owner.Creature, this);
+        MachineRules.RefreshCapacity(Owner);
     }
     protected override void OnUpgrade() { DynamicVars["PartsCost"].UpgradeValueBy(-1); }
 }
@@ -23,11 +25,13 @@ public sealed class DeployRecycler : ArtificerCard
 public sealed class DeployTeslaCoil : ArtificerCard
 {
     public DeployTeslaCoil() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self) {}
+    protected override bool IsPlayable => MachineRules.CanBuild(Owner, DynamicVars["PartsCost"].BaseValue);
     protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("PartsCost", 5)];
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
         if (!await MachineRules.Spend(context, Owner, DynamicVars["PartsCost"].BaseValue, this)) return;
         await PowerCmd.Apply<TeslaCoilPower>(context, Owner.Creature, 1, Owner.Creature, this);
+        MachineRules.RefreshCapacity(Owner);
     }
     protected override void OnUpgrade() { DynamicVars["PartsCost"].UpgradeValueBy(-1); }
 }
@@ -35,11 +39,13 @@ public sealed class DeployTeslaCoil : ArtificerCard
 public sealed class DeployResearchStation : ArtificerCard
 {
     public DeployResearchStation() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self) {}
+    protected override bool IsPlayable => MachineRules.CanBuild(Owner, DynamicVars["PartsCost"].BaseValue);
     protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("PartsCost", 5)];
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
         if (!await MachineRules.Spend(context, Owner, DynamicVars["PartsCost"].BaseValue, this)) return;
         await PowerCmd.Apply<ResearchStationPower>(context, Owner.Creature, 1, Owner.Creature, this);
+        MachineRules.RefreshCapacity(Owner);
     }
     protected override void OnUpgrade() { DynamicVars["PartsCost"].UpgradeValueBy(-1); }
 }
@@ -47,11 +53,13 @@ public sealed class DeployResearchStation : ArtificerCard
 public sealed class DeployAmplifier : ArtificerCard
 {
     public DeployAmplifier() : base(1, CardType.Skill, CardRarity.Rare, TargetType.Self) {}
+    protected override bool IsPlayable => MachineRules.CanBuild(Owner, DynamicVars["PartsCost"].BaseValue);
     protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("PartsCost", 5)];
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
         if (!await MachineRules.Spend(context, Owner, DynamicVars["PartsCost"].BaseValue, this)) return;
         await PowerCmd.Apply<AmplifierPower>(context, Owner.Creature, 1, Owner.Creature, this);
+        MachineRules.RefreshCapacity(Owner);
     }
     protected override void OnUpgrade() { DynamicVars["PartsCost"].UpgradeValueBy(-1); }
 }
