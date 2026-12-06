@@ -56,7 +56,7 @@ public sealed class EmergencyPower : ArtificerCard
     protected override bool IsPlayable => MachineRules.Count(Owner) > 0;
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
-        await MachineRules.Activate(context, Owner, false);
+        await MachineRules.ActivateChosen(context, Owner);
     }
     protected override void OnUpgrade() { EnergyCost.UpgradeBy(-1); }
 }
@@ -79,7 +79,7 @@ public sealed class Recycle : ArtificerCard
     protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("Components", 4)];
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
-        if (!await MachineRules.Recycle(context, Owner, this)) return;
+        if (!await MachineRules.RecycleChosen(context, Owner, this)) return;
         await PowerCmd.Apply<ComponentsPower>(context, Owner.Creature, DynamicVars["Components"].BaseValue, Owner.Creature, this);
     }
     protected override void OnUpgrade() { DynamicVars["Components"].UpgradeValueBy(1); }
