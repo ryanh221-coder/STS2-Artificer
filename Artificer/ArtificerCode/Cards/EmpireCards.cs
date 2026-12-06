@@ -312,7 +312,7 @@ public sealed class HeavyIndustry : ArtificerCard
     public HeavyIndustry() : base(1, CardType.Skill, CardRarity.Rare, TargetType.Self) {}
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     protected override bool IsPlayable => MachineRules.Count(Owner) > 0 && Owner.Creature.GetPowerAmount<ComponentsPower>() >= DynamicVars["PartsCost"].BaseValue;
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("PartsCost", 6)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("PartsCost", 8)];
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
         if (!await MachineRules.SpendParts(context, Owner, DynamicVars["PartsCost"].BaseValue, this)) return;
