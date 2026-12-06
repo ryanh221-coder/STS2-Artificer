@@ -205,7 +205,7 @@ public sealed class StripWeaponry : ArtificerCard
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
         if (play.Target == null) return;
-        var stripped = await MachineRules.Recycle(context, Owner, this, m => m is TurretPower or TeslaCoilPower);
+        var stripped = await MachineRules.RecycleChosen(context, Owner, this, m => m is TurretPower or TeslaCoilPower);
         if (stripped) await PowerCmd.Apply<ComponentsPower>(context, Owner.Creature, DynamicVars["Components"].BaseValue, Owner.Creature, this);
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue + (stripped ? 7 : 0)).FromCard(this, play).Targeting(play.Target).WithHitFx("vfx/vfx_attack_slash").Execute(context);
     }
@@ -220,7 +220,7 @@ public sealed class SalvageSystems : ArtificerCard
     protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("Components", 5), new CardsVar(1)];
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
-        if (!await MachineRules.Recycle(context, Owner, this, m => m is not TurretPower && m is not TeslaCoilPower)) return;
+        if (!await MachineRules.RecycleChosen(context, Owner, this, m => m is not TurretPower && m is not TeslaCoilPower)) return;
         await PowerCmd.Apply<ComponentsPower>(context, Owner.Creature, DynamicVars["Components"].BaseValue, Owner.Creature, this);
         await CardPileCmd.Draw(context, DynamicVars.Cards.BaseValue, Owner);
     }
@@ -261,7 +261,7 @@ public sealed class ConversionKit : ArtificerCard
     protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("Components", 1)];
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
-        if (!await MachineRules.Recycle(context, Owner, this, m => m is not TurretPower)) return;
+        if (!await MachineRules.RecycleChosen(context, Owner, this, m => m is not TurretPower)) return;
         await PowerCmd.Apply<TurretPower>(context, Owner.Creature, 1, Owner.Creature, this);
         MachineRules.RefreshCapacity(Owner);
         await PowerCmd.Apply<ComponentsPower>(context, Owner.Creature, DynamicVars["Components"].BaseValue, Owner.Creature, this);
@@ -346,7 +346,7 @@ public sealed class FinalSalvo : ArtificerCard
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
         if (play.Target == null) return;
-        var stripped = await MachineRules.Recycle(context, Owner, this, m => m is TurretPower or TeslaCoilPower);
+        var stripped = await MachineRules.RecycleChosen(context, Owner, this, m => m is TurretPower or TeslaCoilPower);
         if (stripped) await PowerCmd.Apply<ComponentsPower>(context, Owner.Creature, DynamicVars["Components"].BaseValue, Owner.Creature, this);
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue + (stripped ? 16 : 0)).FromCard(this, play).Targeting(play.Target).WithHitFx("vfx/vfx_attack_slash").Execute(context);
     }
