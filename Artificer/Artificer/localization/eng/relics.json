@@ -1,5 +1,5 @@
 {
   "ARTIFICER-PORTABLE_WORKSHOP.title": "Portable Workshop",
-  "ARTIFICER-PORTABLE_WORKSHOP.description": "At the start of your first turn each combat, gain 3 Components.",
+  "ARTIFICER-PORTABLE_WORKSHOP.description": "At the start of your first turn each combat, gain 3 Components. Your workshop can hold 3 Machines total. Industrial Expansion increases this limit; dismantling a Machine frees a slot.",
   "ARTIFICER-PORTABLE_WORKSHOP.flavor": "A little ingenuity goes a long way."
 }
