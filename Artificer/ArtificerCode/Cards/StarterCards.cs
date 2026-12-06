@@ -10,7 +10,7 @@ namespace Artificer.ArtificerCode.Cards;
 public sealed class WorkshopStrike : ArtificerCard
 {
     public WorkshopStrike() : base(1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy) {}
-    public override IEnumerable<CardTag> CanonicalTags => [CardTag.Strike];
+    protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(6, ValueProp.Move)];
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
@@ -22,7 +22,7 @@ public sealed class WorkshopStrike : ArtificerCard
 public sealed class WorkshopDefend : ArtificerCard
 {
     public WorkshopDefend() : base(1, CardType.Skill, CardRarity.Basic, TargetType.Self) {}
-    public override IEnumerable<CardTag> CanonicalTags => [CardTag.Defend];
+    protected override HashSet<CardTag> CanonicalTags => [CardTag.Defend];
     public override bool GainsBlock => true;
     protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(5, ValueProp.Move)];
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
