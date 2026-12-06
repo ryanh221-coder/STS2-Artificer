@@ -4,5 +4,17 @@
   "ARTIFICER-COMPONENTS_POWER.smartDescription": "You have {Amount} Components.",
   "ARTIFICER-TURRET_POWER.title": "Turret",
   "ARTIFICER-TURRET_POWER.description": "Each Turret deals 3 damage at the start of your turn.",
-  "ARTIFICER-TURRET_POWER.smartDescription": "You have {Amount} Turrets. Each deals 3 damage at the start of your turn."
+  "ARTIFICER-TURRET_POWER.smartDescription": "You have {Amount} Turrets. Each deals 3 damage at the start of your turn.",
+  "ARTIFICER-SHIELD_GENERATOR_POWER.title": "Shield Generator",
+  "ARTIFICER-SHIELD_GENERATOR_POWER.description": "Each Shield Generator grants 3 Block at the start of your turn.",
+  "ARTIFICER-SHIELD_GENERATOR_POWER.smartDescription": "You have {Amount} Shield Generators. Each grants 3 Block at the start of your turn.",
+  "ARTIFICER-FABRICATOR_POWER.title": "Fabricator",
+  "ARTIFICER-FABRICATOR_POWER.description": "Each Fabricator generates 1 Component at the start of your turn.",
+  "ARTIFICER-FABRICATOR_POWER.smartDescription": "You have {Amount} Fabricators. Each generates 1 Component at the start of your turn.",
+  "ARTIFICER-CAPACITOR_POWER.title": "Capacitor",
+  "ARTIFICER-CAPACITOR_POWER.description": "Each Capacitor grants 1 Energy at the start of your turn.",
+  "ARTIFICER-CAPACITOR_POWER.smartDescription": "You have {Amount} Capacitors. Each grants 1 Energy at the start of your turn.",
+  "ARTIFICER-EXPANDED_CAPACITY_POWER.title": "Expanded Capacity",
+  "ARTIFICER-EXPANDED_CAPACITY_POWER.description": "Each stack increases your Machine limit by 1 this combat.",
+  "ARTIFICER-EXPANDED_CAPACITY_POWER.smartDescription": "You have {Amount} extra Machine slots."
 }
