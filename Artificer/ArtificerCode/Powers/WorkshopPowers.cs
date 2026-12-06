@@ -19,6 +19,6 @@ public sealed class TurretPower : WorkshopMachinePower
         var target = Owner.CombatState?.HittableEnemies.FirstOrDefault();
         if (target == null) return;
         Flash();
-        await CreatureCmd.Damage(context, new[] { target }, 3, ValueProp.Unpowered, Owner, null, null);
+        await CreatureCmd.Damage(context, new[] { target }, 5, ValueProp.Unpowered, Owner, null, null);
     }
 }
