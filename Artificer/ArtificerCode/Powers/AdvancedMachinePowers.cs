@@ -10,7 +10,7 @@ public sealed class RecyclerPower : WorkshopMachinePower
     public override async Task ActivateOne(PlayerChoiceContext context, Player player)
     {
         Flash();
-        await PowerCmd.Apply<ComponentsPower>(context, Owner, 2, Owner, null);
+        await PowerCmd.Apply<ComponentsPower>(context, Owner, 3, Owner, null);
     }
 }
 
@@ -21,7 +21,7 @@ public sealed class TeslaCoilPower : WorkshopMachinePower
         var targets = Owner.CombatState?.HittableEnemies.ToArray();
         if (targets == null || targets.Length == 0) return;
         Flash();
-        await CreatureCmd.Damage(context, targets, 2, ValueProp.Unpowered, Owner, null, null);
+        await CreatureCmd.Damage(context, targets, 3, ValueProp.Unpowered, Owner, null, null);
     }
 }
 
