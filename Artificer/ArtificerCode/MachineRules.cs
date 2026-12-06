@@ -62,9 +62,22 @@ public static class MachineRules
         }
     }
 
-    public static async Task<bool> Recycle(PlayerChoiceContext context, Player player, CardModel card)
+    public static async Task ActivateMatching(PlayerChoiceContext context, Player player, Func<WorkshopMachinePower, bool> predicate)
     {
-        var first = Active(player).FirstOrDefault();
+        foreach (var machine in Active(player).Where(predicate).ToArray())
+        {
+            var repeats = machine.Amount;
+            for (int i = 0; i < repeats; i++)
+            {
+                if (player.Creature.CombatState?.HittableEnemies.Any() != true) return;
+                await machine.ActivateOne(context, player);
+            }
+        }
+    }
+
+    public static async Task<bool> Recycle(PlayerChoiceContext context, Player player, CardModel card, Func<WorkshopMachinePower, bool>? predicate = null)
+    {
+        var first = Active(player).FirstOrDefault(m => predicate == null || predicate(m));
         if (first == null) return false;
         await PowerCmd.ModifyAmount(context, first, -1, player.Creature, card);
         RefreshCapacity(player);
