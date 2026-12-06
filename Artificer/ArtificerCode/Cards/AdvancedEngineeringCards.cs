@@ -139,7 +139,7 @@ public sealed class FactoryReset : ArtificerCard
     protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("Components", 5)];
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
-        if (!await MachineRules.Recycle(context, Owner, this)) return;
+        if (!await MachineRules.RecycleChosen(context, Owner, this)) return;
         await PowerCmd.Apply<ComponentsPower>(context, Owner.Creature, DynamicVars["Components"].BaseValue, Owner.Creature, this);
         await MachineRules.Activate(context, Owner, true);
     }
