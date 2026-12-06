@@ -34,7 +34,7 @@ public sealed class DeployTurret : ArtificerCard
         var creature = Owner.Creature;
         var parts = creature.GetPower<ComponentsPower>();
         var cost = DynamicVars["PartsCost"].BaseValue;
-        if (parts == null || parts.Amount < cost || creature.GetPowerAmount<TurretPower>() >= 3)
+        if (parts == null || parts.Amount < cost || !MachineRules.CanBuild(Owner, cost))
             return;
         await PowerCmd.ModifyAmount(context, parts, -cost, creature, this);
         await PowerCmd.Apply<TurretPower>(context, creature, 1, creature, this);
